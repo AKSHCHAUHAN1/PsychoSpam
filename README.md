@@ -46,11 +46,16 @@ psychospam/
 ### Backend Initialization
 
 1. Navigate to the root directory of the project.
-2. Install the necessary Python dependencies:
+2. (Optional but recommended) Create and activate a Python virtual environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+3. Install the necessary Python dependencies:
    ```bash
    pip install -r backend/requirements.txt
    ```
-3. Execute the startup script. The application will automatically download the SMS Spam Collection dataset (if unavailable) and compute the enriched psycholinguistic features.
+4. Execute the startup script. The application will automatically download the SMS Spam Collection dataset (if unavailable) and compute the enriched psycholinguistic features.
    ```bash
    python start_backend.py
    ```
