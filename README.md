@@ -37,6 +37,7 @@ psychospam/
 │   ├── vite.config.js              (Build configuration)
 │   ├── index.html
 │   └── src/                        (React Application and UI Components)
+├── docs/                           (Project reports and publication guidelines)
 ├── .gitignore                      (Repository exclusion rules)
 └── start_backend.py                (Backend initialization script)
 ```
