@@ -78,6 +78,14 @@ psychospam/
    ```
    The user interface will be available at `http://localhost:3000`.
 
+### SCAPE deployment
+
+The root `Dockerfile` builds the React dashboard and packages it with the Flask API.
+The container serves both from port `3000`; `/health` is the load-balancer health
+check endpoint. The GitHub Actions workflow installs Python dependencies from
+`backend/requirements.txt`, runs the backend tests, builds the image, and deploys
+it to ECS.
+
 ## Syllabus Integration (CSEG3057)
 
 - **Unit I:** Data types, cleaning, feature engineering, and exploratory data analysis (implemented in `dataset.py`).

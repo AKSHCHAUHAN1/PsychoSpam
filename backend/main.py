@@ -22,6 +22,8 @@ import sys
 import os
 import json
 import traceback
+from pathlib import Path
+
 import numpy as np
 
 # Add parent dir so analysis/ and data/ are importable
@@ -30,7 +32,18 @@ sys.path.insert(0, os.path.dirname(__file__))
 from flask import Flask, jsonify, request, make_response
 
 
-app = Flask(__name__)
+FRONTEND_DIST = os.environ.get(
+    "FRONTEND_DIST",
+    str(Path(__file__).resolve().parents[1] / "frontend" / "dist"),
+)
+app = Flask(__name__, static_folder=FRONTEND_DIST, static_url_path="")
+
+
+@app.route("/")
+def frontend():
+    return app.send_static_file("index.html")
+
+
 @app.after_request
 def add_cors(response):
     response.headers["Access-Control-Allow-Origin"]  = "*"
@@ -151,6 +164,7 @@ def get_models():
 
 # ─── Routes ───────────────────────────────────────────────────────────────────
 
+@app.route('/health')
 @app.route('/api/health')
 def health():
     return jsonify({'status': 'ok', 'message': 'PsychoSpam API is running'})
