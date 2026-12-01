@@ -1,4 +1,4 @@
-name: Deploy — demo
+name: Deploy — demo4
 
 on:
   push:
@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 env:
-  AWS_REGION: us-east-1
-  ECR_REPOSITORY: demo-2c605009-repo
-  ECS_CLUSTER: demo-2c605009-cluster
-  ECS_SERVICE: demo-2c605009-service
+  AWS_REGION: us-east-2
+  ECR_REPOSITORY: demo4-03d6ce2f-repo
+  ECS_CLUSTER: demo4-03d6ce2f-cluster
+  ECS_SERVICE: demo4-03d6ce2f-service
 
 permissions:
   id-token: write
@@ -30,14 +30,14 @@ jobs:
       - name: Install dependencies and run tests
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r backend/requirements.txt pytest
-          python -m pytest -q
+          pip install -r requirements.txt pytest
+          pytest
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::325620242746:role/scape/services/demo-2c605009-github-deploy
-          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::325620242746:role/scape/services/demo4-03d6ce2f-github-deploy
+          aws-region: us-east-2
 
       - name: Login to Amazon ECR
         id: login-ecr
